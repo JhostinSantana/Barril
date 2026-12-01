@@ -44,6 +44,14 @@ function guayaquilWeekday() {
   return { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[short] ?? new Date().getDay();
 }
 
+function promosAlreadyOnOrder(quantityMap) {
+  const unlocked = {};
+  for (const [id, quantity] of Object.entries(quantityMap || {})) {
+    if (PROMO_RULES[id] && Number(quantity) > 0) unlocked[id] = true;
+  }
+  return unlocked;
+}
+
 const fallbackStorage = (() => {
   const memory = new Map();
   return {
@@ -722,6 +730,7 @@ export default function App() {
     setItemNotes(nextItemNotes);
     setQuantities(nextQuantities);
     setOriginalQuantities(nextQuantities);
+    setUnlockedPromoIds(promosAlreadyOnOrder(nextQuantities));
     saveDraftOrder({
       clientName: order.clientName ?? '',
       serviceType: inferredService,
@@ -745,6 +754,7 @@ export default function App() {
     setItemNotes({});
     setQuantities({});
     setOriginalQuantities({});
+    setUnlockedPromoIds({});
     clearDraftOrder();
   }
 
@@ -1252,7 +1262,11 @@ export default function App() {
                       {promoRule ? (
                         <Text style={promoLocked ? styles.promoLockLabel : styles.promoOpenLabel}>
                           {promoRule.noTakeaway ? 'No aplica domicilio · ' : ''}
-                          {promoLocked ? `Candado · ${promoRule.dayLabel}` : promoRule.weekday == null ? promoRule.dayLabel : 'Hoy'}
+                          {promoLocked
+                            ? `Candado · ${promoRule.dayLabel}`
+                            : promoRule.weekday == null || promoRule.weekday === guayaquilWeekday()
+                              ? (promoRule.weekday == null ? promoRule.dayLabel : 'Hoy')
+                              : `En este pedido · ${promoRule.dayLabel}`}
                         </Text>
                       ) : null}
                     </View>
