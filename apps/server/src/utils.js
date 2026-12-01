@@ -426,6 +426,67 @@ function getBogotaDateParts(isoDate) {
   return { year: Number(year), month: Number(month), day: Number(day) };
 }
 
+const PROMO_MONTH_IDS = [
+  "promo-lunes-costillitas",
+  "promo-martes-goce",
+  "promo-miercoles-coronar",
+  "promo-jueves-comer-bien",
+  "promo-mes-pernil",
+];
+
+const PROMO_MONTH_NAMES = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+];
+
+export function summarizePromoMonth(orders, now = new Date()) {
+  const parts = getBogotaDateParts(now.toISOString());
+  const monthKey = parts
+    ? `${parts.year}-${String(parts.month).padStart(2, "0")}`
+    : "";
+  const label = parts
+    ? `${PROMO_MONTH_NAMES[parts.month - 1]} ${parts.year}`
+    : "este mes";
+  const totals = new Map(
+    PROMO_MONTH_IDS.map((id) => [id, { id, quantity: 0, total: 0 }]),
+  );
+
+  for (const order of Array.isArray(orders) ? orders : []) {
+    if (order?.status !== "paid") continue;
+    const day = getDateKey(order.paidAt || order.createdAt);
+    if (!monthKey || !day?.startsWith(monthKey)) continue;
+    for (const item of order.items || []) {
+      const id = `${item?.menuItemId ?? ""}`;
+      const bucket = totals.get(id);
+      if (!bucket) continue;
+      const quantity = Math.max(0, Number(item.quantity) || 0);
+      const subtotal = Number(item.subtotal);
+      const revenue =
+        Number.isFinite(subtotal) && subtotal > 0
+          ? subtotal
+          : Number(item.unitPrice || 0) * quantity;
+      bucket.quantity += quantity;
+      bucket.total = roundMoney(bucket.total + revenue);
+    }
+  }
+
+  return {
+    monthKey,
+    label,
+    rows: [...totals.values()],
+  };
+}
+
 export function getDateKey(isoDate) {
   if (!isoDate) return null;
   const parts = getBogotaDateParts(isoDate);

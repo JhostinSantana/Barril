@@ -1544,6 +1544,7 @@ function App() {
   const [historyDate, setHistoryDate] = useState(() => getBogotaDateKey());
   const [historyOrders, setHistoryOrders] = useState([]);
   const [historyGrouped, setHistoryGrouped] = useState([]);
+  const [promoMonth, setPromoMonth] = useState(null);
   const [statsRange, setStatsRange] = useState("semana");
   const [publicTab, setPublicTab] = useState("jornada");
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -2045,6 +2046,7 @@ function App() {
     if (snapshot.statsSummary) setStatsSummary(snapshot.statsSummary);
     if (Array.isArray(snapshot.historyOrders)) setHistoryOrders(snapshot.historyOrders);
     if (Array.isArray(snapshot.historyGrouped)) setHistoryGrouped(snapshot.historyGrouped);
+    if (snapshot.promoMonth) setPromoMonth(snapshot.promoMonth);
     if (snapshot.restaurantName) {
       setRestaurantName(snapshot.restaurantName);
       setRestaurantNameDraft(snapshot.restaurantName);
@@ -2121,6 +2123,7 @@ function App() {
     if (snapshot.statsSummary) setStatsSummary(snapshot.statsSummary);
     if (Array.isArray(snapshot.historyOrders)) setHistoryOrders(snapshot.historyOrders);
     if (Array.isArray(snapshot.historyGrouped)) setHistoryGrouped(snapshot.historyGrouped);
+    if (snapshot.promoMonth) setPromoMonth(snapshot.promoMonth);
     if (snapshot.networkInfo) setNetworkInfo(snapshot.networkInfo);
     persistPublicDashboardSnapshot(snapshot);
     setLoading(false);
@@ -2249,6 +2252,25 @@ function App() {
       ),
     };
   }, [bogotaDayKey, publicCombinedSiteSummaries]);
+
+  const publicPromoMonthView = useMemo(() => {
+    const merged = new Map();
+    let label = promoMonth?.label ?? "";
+    const sources =
+      publicDashboardMode === "multi"
+        ? PUBLIC_SITES.map((site) => publicSiteRuntime[site.id]?.snapshot?.promoMonth)
+        : [promoMonth];
+    for (const month of sources) {
+      if (month?.label) label = month.label;
+      for (const row of month?.rows ?? []) {
+        const current = merged.get(row.id) ?? { id: row.id, quantity: 0, total: 0 };
+        current.quantity += Number(row.quantity ?? 0);
+        current.total = roundMoney(current.total + Number(row.total ?? 0));
+        merged.set(row.id, current);
+      }
+    }
+    return { label, rows: merged };
+  }, [promoMonth, publicDashboardMode, publicSiteRuntime]);
 
   const closingPreview = useMemo(() => {
     const openingCash =
@@ -5006,19 +5028,17 @@ function App() {
               <section className="stats-panel promo-results">
                 <div className="section-header stats-panel-head">
                   <div>
-                    <h3>Promociones</h3>
+                    <h3>Promociones del mes</h3>
                     <p style={{ margin: "6px 0 0", color: "#6f5e4d" }}>
-                      Cuántas promos salieron en lo que se está viendo ahora.
+                      Acumulado de {publicPromoMonthView.label || "este mes"}, del 1 hasta hoy.
                     </p>
                   </div>
                   <span className="stats-chip">
-                    {PROMO_RESULT_ROWS.reduce((acc, promo) => {
-                      const sold = (dashboardStats.promos ?? []).find(
-                        (row) => row.menuItemId === promo.id || row.key === promo.id,
-                      );
-                      return acc + Number(sold?.quantity ?? 0);
-                    }, 0)}{" "}
-                    vendidas
+                    {PROMO_RESULT_ROWS.reduce(
+                      (acc, promo) => acc + Number(publicPromoMonthView.rows.get(promo.id)?.quantity ?? 0),
+                      0,
+                    )}{" "}
+                    en el mes
                   </span>
                 </div>
                 <div className="stats-table-card">
@@ -5032,9 +5052,7 @@ function App() {
                     </thead>
                     <tbody>
                       {PROMO_RESULT_ROWS.map((promo) => {
-                        const sold = (dashboardStats.promos ?? []).find(
-                          (row) => row.menuItemId === promo.id || row.key === promo.id,
-                        );
+                        const sold = publicPromoMonthView.rows.get(promo.id);
                         return (
                           <tr key={promo.id}>
                             <td>
@@ -5049,21 +5067,17 @@ function App() {
                       <tr className="stats-total-row">
                         <td>Total promos</td>
                         <td>
-                          {PROMO_RESULT_ROWS.reduce((acc, promo) => {
-                            const sold = (dashboardStats.promos ?? []).find(
-                              (row) => row.menuItemId === promo.id || row.key === promo.id,
-                            );
-                            return acc + Number(sold?.quantity ?? 0);
-                          }, 0)}
+                          {PROMO_RESULT_ROWS.reduce(
+                            (acc, promo) => acc + Number(publicPromoMonthView.rows.get(promo.id)?.quantity ?? 0),
+                            0,
+                          )}
                         </td>
                         <td>
                           {formatCurrency(
-                            PROMO_RESULT_ROWS.reduce((acc, promo) => {
-                              const sold = (dashboardStats.promos ?? []).find(
-                                (row) => row.menuItemId === promo.id || row.key === promo.id,
-                              );
-                              return acc + Number(sold?.total ?? 0);
-                            }, 0),
+                            PROMO_RESULT_ROWS.reduce(
+                              (acc, promo) => acc + Number(publicPromoMonthView.rows.get(promo.id)?.total ?? 0),
+                              0,
+                            ),
                           )}
                         </td>
                       </tr>

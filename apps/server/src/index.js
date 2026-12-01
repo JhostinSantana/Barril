@@ -47,6 +47,7 @@ import {
     getCashClose,
     getDateKey,
     getStats,
+    summarizePromoMonth,
     getStatsSummary,
     isPickupServiceType,
     normalizeOrderExpenses,
@@ -489,6 +490,7 @@ async function buildDashboardSnapshot() {
     statsSummary: getStatsSummary(orders, menu),
     cashSession: parseDashboardCashSession(cashSession),
     historyGrouped,
+    promoMonth: summarizePromoMonth(orders),
   };
 }
 
