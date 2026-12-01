@@ -11,8 +11,8 @@ export {
 
 export const DEFAULT_RESTAURANT_NAME = "Ahumarte";
 export const BRANCH_SITE_IDS = ["portoviejo", "chone"];
-export const MENU_VERSION_CHONE = "2026-11-30-longaniza";
-export const MENU_VERSION_PORTOVIEJO = "2026-11-30-longaniza";
+export const MENU_VERSION_CHONE = "2026-11-30-promos";
+export const MENU_VERSION_PORTOVIEJO = "2026-11-30-promos";
 export const DEFAULT_MENU_VERSION = MENU_VERSION_CHONE;
 export const CONTAINER_EXPENSE_DESCRIPTION = "Contenedor";
 export const CONTAINER_EXPENSE_AMOUNT = 0.25;
@@ -134,6 +134,13 @@ export function createContainerExpense(quantity = 1) {
 }
 
 const DEFAULT_MENU_CHONE_SOURCE = [
+  // PROMOCIONES
+  { id: "promo-lunes-costillitas", name: "DE COSTILLITAS (2 COSTILLITAS)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
+  { id: "promo-martes-goce", name: "DE GOCE (2 PICADITAS PARA GOZAR)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
+  { id: "promo-miercoles-coronar", name: "PARA CORONAR (1 PARA ENAMORAR + 2 MOROS + COLA SABORES 1LT)", category: "PROMOCIONES", price: 13.0, pricingMode: "fixed" },
+  { id: "promo-jueves-comer-bien", name: "DE COMER BIEN (2 COME BIEN)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
+  { id: "promo-mes-pernil", name: "PROMO DEL MES (2 PERNIL DE POLLO AHUMADO)", category: "PROMOCIONES", price: 9.5, pricingMode: "fixed" },
+
   // ENTRADAS
   { id: "entrada-patacones-chicle", name: "PATACONES CON CHICLE", category: "ENTRADAS", price: 3.0, pricingMode: "fixed" },
   { id: "entrada-maduro-chicle", name: "MADUROS CON CHICLE", category: "ENTRADAS", price: 3.0, pricingMode: "fixed" },
@@ -243,6 +250,7 @@ export const DEFAULT_MENU_CHONE = DEFAULT_MENU_CHONE_SOURCE;
 
 /** Orden fijo de categorías en la carta (app mesero / caja). */
 export const MENU_CATEGORY_ORDER = [
+  "PROMOCIONES",
   "ENTRADAS",
   "POSTRES",
   "BEBIDAS",

@@ -87,7 +87,14 @@ function isDashboardSnapshot(value) {
 }
 
 const PUBLIC_DASHBOARD_PIN = "040420";
-const ADMIN_ACCESS_PIN = "040409";
+const ADMIN_ACCESS_PIN = "0000";
+const PROMO_RESULT_ROWS = [
+  { id: "promo-lunes-costillitas", label: "Lunes · De costillitas", detail: "2 costillitas · $10" },
+  { id: "promo-martes-goce", label: "Martes · De goce", detail: "2 picaditas para gozar · $10" },
+  { id: "promo-miercoles-coronar", label: "Miércoles · Para coronar", detail: "1 para enamorar + 2 moros + cola 1 lt · $13" },
+  { id: "promo-jueves-comer-bien", label: "Jueves · De comer bien", detail: "2 come bien · $10" },
+  { id: "promo-mes-pernil", label: "Promo del mes", detail: "2 pernil de pollo ahumado · $9.50" },
+];
 const ADMIN_DASHBOARD_LINK_TARGET = "__admin-dashboard-link__";
 const PROTECTED_NAV_VIEW_IDS = new Set(["stats", "history"]);
 const PROTECTED_VIEW_COPY = {
@@ -873,6 +880,11 @@ function isDessertDashboardItem(item) {
   );
 }
 
+function isPromoDashboardItem(item) {
+  const { category, menuItemId } = dashboardItemText(item);
+  return category === "promociones" || menuItemId.startsWith("promo-");
+}
+
 function isBeverageDashboardItem(item) {
   if (isDessertDashboardItem(item)) return false;
   const { category, menuItemId, name } = dashboardItemText(item);
@@ -931,6 +943,7 @@ function buildDashboardMetrics({
   const dessertMap = new Map();
   const containerMap = new Map();
   const extraMap = new Map();
+  const promoMap = new Map();
   const paidByDate = new Map();
   const containerHistoryMap = new Map();
   const pendingClosingReport =
@@ -1000,6 +1013,14 @@ function buildDashboardMetrics({
         containerBucket.total = roundMoney(containerBucket.total + revenue);
         totalContainersSold += quantity;
         continue;
+      }
+
+      if (isPromoDashboardItem(item)) {
+        const promoKey = `${item.menuItemId ?? key}`;
+        const promoBucket = addBucket(promoMap, promoKey, itemLabel);
+        promoBucket.menuItemId = `${item.menuItemId ?? ""}`;
+        promoBucket.quantity += quantity;
+        promoBucket.total = roundMoney(promoBucket.total + revenue);
       }
 
       const dessertItem = isDessertDashboardItem(item);
@@ -1238,6 +1259,7 @@ function buildDashboardMetrics({
     beverages,
     desserts,
     containers,
+    promos: [...promoMap.values()],
     containerHistoryRows: [...containerHistoryMap.values()].sort((left, right) => right.date.localeCompare(left.date)),
     extras,
     historyComparisonRows,
@@ -4977,6 +4999,77 @@ function App() {
                     Este mes todavía no tiene cierres con tiempos de cocina guardados.
                   </p>
                 )}
+              </section>
+            ) : null}
+
+            {publicPagesView ? (
+              <section className="stats-panel promo-results">
+                <div className="section-header stats-panel-head">
+                  <div>
+                    <h3>Promociones</h3>
+                    <p style={{ margin: "6px 0 0", color: "#6f5e4d" }}>
+                      Cuántas promos salieron en lo que se está viendo ahora.
+                    </p>
+                  </div>
+                  <span className="stats-chip">
+                    {PROMO_RESULT_ROWS.reduce((acc, promo) => {
+                      const sold = (dashboardStats.promos ?? []).find(
+                        (row) => row.menuItemId === promo.id || row.key === promo.id,
+                      );
+                      return acc + Number(sold?.quantity ?? 0);
+                    }, 0)}{" "}
+                    vendidas
+                  </span>
+                </div>
+                <div className="stats-table-card">
+                  <table className="stats-table">
+                    <thead>
+                      <tr>
+                        <th>Promo</th>
+                        <th>Cantidad</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {PROMO_RESULT_ROWS.map((promo) => {
+                        const sold = (dashboardStats.promos ?? []).find(
+                          (row) => row.menuItemId === promo.id || row.key === promo.id,
+                        );
+                        return (
+                          <tr key={promo.id}>
+                            <td>
+                              {promo.label}
+                              <div className="promo-result-detail">{promo.detail}</div>
+                            </td>
+                            <td>{Number(sold?.quantity ?? 0)}</td>
+                            <td>{formatCurrency(Number(sold?.total ?? 0))}</td>
+                          </tr>
+                        );
+                      })}
+                      <tr className="stats-total-row">
+                        <td>Total promos</td>
+                        <td>
+                          {PROMO_RESULT_ROWS.reduce((acc, promo) => {
+                            const sold = (dashboardStats.promos ?? []).find(
+                              (row) => row.menuItemId === promo.id || row.key === promo.id,
+                            );
+                            return acc + Number(sold?.quantity ?? 0);
+                          }, 0)}
+                        </td>
+                        <td>
+                          {formatCurrency(
+                            PROMO_RESULT_ROWS.reduce((acc, promo) => {
+                              const sold = (dashboardStats.promos ?? []).find(
+                                (row) => row.menuItemId === promo.id || row.key === promo.id,
+                              );
+                              return acc + Number(sold?.total ?? 0);
+                            }, 0),
+                          )}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </section>
             ) : null}
           </section>

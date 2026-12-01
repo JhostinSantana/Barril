@@ -12,7 +12,8 @@ import {
     StyleSheet,
     Text,
     TextInput,
-    View
+    View,
+    Modal
 } from 'react-native';
 
 const STORAGE_API_KEY = 'barril_api_url';
@@ -26,6 +27,22 @@ const SERVICE_OPTIONS = [
   { id: 'mesa', label: 'Mesa' },
   { id: 'para_llevar', label: 'Para llevar' }
 ];
+const PROMO_UNLOCK_PIN = '0000';
+const PROMO_RULES = {
+  'promo-lunes-costillitas': { weekday: 1, dayLabel: 'Lunes' },
+  'promo-martes-goce': { weekday: 2, dayLabel: 'Martes' },
+  'promo-miercoles-coronar': { weekday: 3, dayLabel: 'Miércoles', noTakeaway: true },
+  'promo-jueves-comer-bien': { weekday: 4, dayLabel: 'Jueves' },
+  'promo-mes-pernil': { weekday: null, dayLabel: 'Promo del mes' },
+};
+
+function guayaquilWeekday() {
+  const short = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Guayaquil',
+    weekday: 'short',
+  }).format(new Date());
+  return { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[short] ?? new Date().getDay();
+}
 
 const fallbackStorage = (() => {
   const memory = new Map();
@@ -177,6 +194,10 @@ export default function App() {
   const [selectedOrderId, setSelectedOrderId] = useState(null);
   const [summaryMinimized, setSummaryMinimized] = useState(false);
   const [status, setStatus] = useState('');
+  const [unlockedPromoIds, setUnlockedPromoIds] = useState({});
+  const [promoPinItemId, setPromoPinItemId] = useState(null);
+  const [promoPinDraft, setPromoPinDraft] = useState('');
+  const [promoPinError, setPromoPinError] = useState('');
   const [hasDraft, setHasDraft] = useState(false);
   const [showOpenOrders, setShowOpenOrders] = useState(true);
   const [showConnectionTools, setShowConnectionTools] = useState(true);
@@ -187,6 +208,7 @@ export default function App() {
   );
 
   const MENU_SECTION_ORDER = [
+    { group: '', category: 'PROMOCIONES' },
     { group: '', category: 'ENTRADAS' },
     { group: '', category: 'POSTRES' },
     { group: '', category: 'BEBIDAS' },
@@ -592,7 +614,45 @@ export default function App() {
     saveDraftOrder({ serviceType: nextType, tableNumber: nextTable });
   }
 
+  function promoIsOpen(id) {
+    const rule = PROMO_RULES[id];
+    if (!rule || rule.weekday == null) return true;
+    return rule.weekday === guayaquilWeekday() || Boolean(unlockedPromoIds[id]);
+  }
+
+  function askPromoPin(id) {
+    setPromoPinItemId(id);
+    setPromoPinDraft('');
+    setPromoPinError('');
+  }
+
+  function confirmPromoPin() {
+    if (`${promoPinDraft}`.trim() !== PROMO_UNLOCK_PIN) {
+      setPromoPinError('PIN incorrecto.');
+      return;
+    }
+    const id = promoPinItemId;
+    setUnlockedPromoIds((current) => ({ ...current, [id]: true }));
+    setPromoPinItemId(null);
+    setPromoPinDraft('');
+    setPromoPinError('');
+    setQuantities((current) => {
+      const next = Math.max(0, Number(current[id] ?? 0) + 1);
+      return { ...current, [id]: next };
+    });
+    saveDraftOrder();
+  }
+
   function changeQuantity(id, delta) {
+    const rule = PROMO_RULES[id];
+    if (delta > 0 && rule?.noTakeaway && serviceType === 'para_llevar') {
+      Alert.alert('Promo', 'Para coronar no aplica para llevar ni domicilio.');
+      return;
+    }
+    if (delta > 0 && rule && !promoIsOpen(id)) {
+      askPromoPin(id);
+      return;
+    }
     setQuantities((current) => {
       const next = Math.max(0, Number(current[id] ?? 0) + delta);
       const updated = { ...current, [id]: next === 0 ? undefined : next };
@@ -732,6 +792,23 @@ export default function App() {
 
     if (!clientName.trim() || items.length === 0) {
       setStatus('Completa cliente y al menos un producto.');
+      return;
+    }
+
+    const blockedPromo = items.find((item) => {
+      const rule = PROMO_RULES[item.menuItemId];
+      if (!rule) return false;
+      if (rule.noTakeaway && serviceType === 'para_llevar') return true;
+      const original = Number(originalQuantities[item.menuItemId] ?? 0);
+      return item.quantity > original && !promoIsOpen(item.menuItemId);
+    });
+    if (blockedPromo) {
+      const rule = PROMO_RULES[blockedPromo.menuItemId];
+      setStatus(
+        rule?.noTakeaway && serviceType === 'para_llevar'
+          ? 'Para coronar no aplica para llevar ni domicilio.'
+          : 'Esa promo no es de hoy. Pide el PIN del administrador.'
+      );
       return;
     }
 
@@ -1143,11 +1220,18 @@ export default function App() {
           }
 
           const isSearching = (menuQuery || '').trim().length > 0;
-          const isCollapsed = isSearching ? false : (collapsedSections[section.key] ?? true);
+          const isCollapsed = isSearching
+            ? false
+            : (collapsedSections[section.key] ?? section.category !== 'PROMOCIONES');
           return (
             <View key={section.key} style={styles.sectionCard}>
               <Pressable style={styles.sectionHeaderRow} onPress={() => toggleSection(section.key)}>
-                <Text style={styles.sectionCategory}>{section.category}</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.sectionCategory}>{section.category}</Text>
+                  {section.category === 'PROMOCIONES' ? (
+                    <Text style={styles.sectionHint}>Hoy se abre la del día. Las demás piden PIN.</Text>
+                  ) : null}
+                </View>
                 <Text style={styles.sectionToggleText}>{isCollapsed ? '+' : '-'}</Text>
               </Pressable>
 
@@ -1158,10 +1242,20 @@ export default function App() {
                   const isEdited = Boolean(selectedOrderId) && currentQuantity !== originalQuantity;
                   const itemNote = String(itemNotes[item.id] ?? '').trim();
                   const showItemNote = currentQuantity > 0 || itemNote.length > 0;
+                  const promoRule = PROMO_RULES[item.id];
+                  const promoLocked = Boolean(promoRule) && !promoIsOpen(item.id);
                   return (
-                <View key={item.id} style={[styles.menuCard, isEdited ? styles.menuCardEdited : null]}>
+                <View key={item.id} style={[styles.menuCard, isEdited ? styles.menuCardEdited : null, promoLocked ? styles.menuCardLocked : null]}>
                   <View style={[styles.menuMeta, isEdited ? styles.menuMetaEdited : null]}>
-                    <Text style={styles.dishName}>{item.name}</Text>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.dishName}>{item.name}</Text>
+                      {promoRule ? (
+                        <Text style={promoLocked ? styles.promoLockLabel : styles.promoOpenLabel}>
+                          {promoRule.noTakeaway ? 'No aplica domicilio · ' : ''}
+                          {promoLocked ? `Candado · ${promoRule.dayLabel}` : promoRule.weekday == null ? promoRule.dayLabel : 'Hoy'}
+                        </Text>
+                      ) : null}
+                    </View>
                     {isWeightedMenuItem(item) ? (
                       <Text style={styles.weightedPrice}>Se cobra en caja</Text>
                     ) : (
@@ -1176,8 +1270,11 @@ export default function App() {
                       <Text style={styles.quantityButtonText}>-</Text>
                     </Pressable>
                     <Text style={[styles.quantityValue, isEdited ? styles.quantityValueEdited : null]}>{quantities[item.id] ?? 0}</Text>
-                    <Pressable style={styles.quantityButton} onPress={() => changeQuantity(item.id, 1)}>
-                      <Text style={styles.quantityButtonText}>+</Text>
+                    <Pressable
+                      style={[styles.quantityButton, promoLocked ? styles.quantityButtonLocked : null]}
+                      onPress={() => changeQuantity(item.id, 1)}
+                    >
+                      <Text style={styles.quantityButtonText}>{promoLocked ? '🔒' : '+'}</Text>
                     </Pressable>
                   </View>
 
@@ -1314,6 +1411,43 @@ export default function App() {
           </View>
         </View>
       ) : null}
+      <Modal
+        visible={Boolean(promoPinItemId)}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setPromoPinItemId(null)}
+      >
+        <View style={styles.pinBackdrop}>
+          <View style={styles.pinCard}>
+            <Text style={styles.pinTitle}>Promo de otro día</Text>
+            <Text style={styles.pinNote}>
+              {PROMO_RULES[promoPinItemId]?.dayLabel ?? 'Esta promo'} solo se usa con el PIN del administrador.
+            </Text>
+            <TextInput
+              value={promoPinDraft}
+              onChangeText={(text) => {
+                setPromoPinDraft(text.replace(/\D/g, '').slice(0, 4));
+                setPromoPinError('');
+              }}
+              placeholder="PIN"
+              placeholderTextColor="#9a8b7d"
+              keyboardType="number-pad"
+              secureTextEntry
+              maxLength={4}
+              style={styles.pinInput}
+            />
+            {promoPinError ? <Text style={styles.pinError}>{promoPinError}</Text> : null}
+            <View style={styles.pinActions}>
+              <Pressable style={styles.secondaryButton} onPress={() => setPromoPinItemId(null)}>
+                <Text style={styles.secondaryButtonText}>Cancelar</Text>
+              </Pressable>
+              <Pressable style={styles.primaryButton} onPress={confirmPromoPin}>
+                <Text style={styles.primaryButtonText}>Abrir</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -1745,6 +1879,73 @@ const styles = StyleSheet.create({
   menuCardEdited: {
     borderColor: '#d46a6a',
     backgroundColor: '#fff5f5'
+  },
+  menuCardLocked: {
+    backgroundColor: '#f4f0ea'
+  },
+  promoLockLabel: {
+    marginTop: 4,
+    color: '#9a3412',
+    fontSize: 12,
+    fontWeight: '800'
+  },
+  promoOpenLabel: {
+    marginTop: 4,
+    color: '#1f8f73',
+    fontSize: 12,
+    fontWeight: '800'
+  },
+  sectionHint: {
+    marginTop: 2,
+    color: '#8c7d6f',
+    fontSize: 12
+  },
+  quantityButtonLocked: {
+    backgroundColor: '#9a3412'
+  },
+  pinBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(28, 20, 14, 0.62)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24
+  },
+  pinCard: {
+    width: '100%',
+    maxWidth: 360,
+    backgroundColor: '#fffdf9',
+    borderRadius: 20,
+    padding: 18,
+    gap: 10
+  },
+  pinTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#231a15'
+  },
+  pinNote: {
+    color: '#6f5e4d',
+    fontSize: 14
+  },
+  pinInput: {
+    borderWidth: 1,
+    borderColor: '#eadaca',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 22,
+    letterSpacing: 6,
+    textAlign: 'center',
+    color: '#231a15'
+  },
+  pinError: {
+    color: '#b42318',
+    fontWeight: '700'
+  },
+  pinActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 8
   },
   menuMeta: {
     marginBottom: 10,
