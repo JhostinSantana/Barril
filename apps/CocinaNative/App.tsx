@@ -72,7 +72,7 @@ type Pedido = {
 
 function isSlowCutCategory(category: unknown) {
   const value = String(category ?? '').trim().toUpperCase();
-  return value === 'ASADOS' || value === 'CORTES ASADOS' || value === 'CORTES AHUMADOS';
+  return value === 'ASADOS' || value === 'CORTES ASADOS' || value === 'CORTES AHUMADOS' || value === 'HAMBURGUESAS';
 }
 
 function isPickupServiceType(serviceType: unknown) {

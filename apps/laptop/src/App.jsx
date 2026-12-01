@@ -696,7 +696,12 @@ function getEditChangeLabel(change) {
 
 function isSlowCutCategory(category) {
   const value = `${category ?? ""}`.trim().toUpperCase();
-  return value === "ASADOS" || value === "CORTES ASADOS" || value === "CORTES AHUMADOS";
+  return (
+    value === "ASADOS" ||
+    value === "CORTES ASADOS" ||
+    value === "CORTES AHUMADOS" ||
+    value === "HAMBURGUESAS"
+  );
 }
 
 function isWeightedItem(item) {
@@ -4097,6 +4102,10 @@ function App() {
                     key={order.id}
                     className={`order-card${
                       needsWeightEntry ? " order-card-needs-weight" : ""
+                    }${
+                      order.items.some((item) => isSlowCutCategory(item.category))
+                        ? " order-card-slow"
+                        : ""
                     }`}
                   >
                     <div className="order-head">
@@ -4112,10 +4121,9 @@ function App() {
                       {order.items.map((item) => (
                         <li
                           key={`${order.id}-${item.menuItemId}`}
-                          className={[
-                            editedIds.has(item.menuItemId) ? "order-item-edited" : "",
-                            isSlowCutCategory(item.category) ? "order-item-cut" : "",
-                          ].filter(Boolean).join(" ")}
+                          className={
+                            editedIds.has(item.menuItemId) ? "order-item-edited" : ""
+                          }
                         >
                           {item.category} - {item.quantity} x {item.name}
                           {formatWeightBreakdown(item)
@@ -6013,19 +6021,28 @@ function App() {
 
             {paymentDraft.paymentMethod === "transferencia" ? (
               <div className="field-row">
-                <label htmlFor="payment-transfer-number">
+                <label htmlFor="abono-solo-digitos">
                   Número de transferencia
                 </label>
                 <input
-                  id="payment-transfer-number"
+                  id="abono-solo-digitos"
+                  name="barril-abono-digitos"
                   value={paymentDraft.transferenceNumber}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  readOnly
+                  onFocus={(event) => {
+                    event.currentTarget.readOnly = false;
+                  }}
                   onChange={(event) =>
                     setPaymentDraft((current) => ({
                       ...current,
-                      transferenceNumber: event.target.value,
+                      transferenceNumber: event.target.value.replace(/\D/g, ""),
                     }))
                   }
-                  placeholder="Ej: TRF-1234567"
+                  placeholder="Solo números"
                 />
               </div>
             ) : null}
@@ -7004,10 +7021,9 @@ function App() {
                     {selectedPaidOrder.items.map((item) => (
                       <div
                         key={`${selectedPaidOrder.id}-${item.menuItemId}`}
-                        className={[
-                          editedIds.has(item.menuItemId) ? "order-item-edited" : "",
-                          isSlowCutCategory(item.category) ? "order-item-cut" : "",
-                        ].filter(Boolean).join(" ")}
+                        className={
+                          editedIds.has(item.menuItemId) ? "order-item-edited" : ""
+                        }
                         style={{
                           padding: "6px 0",
                           borderBottom: "1px solid #f0e6d2",

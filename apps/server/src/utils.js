@@ -11,8 +11,8 @@ export {
 
 export const DEFAULT_RESTAURANT_NAME = "Ahumarte";
 export const BRANCH_SITE_IDS = ["portoviejo", "chone"];
-export const MENU_VERSION_CHONE = "2026-11-19-cambios";
-export const MENU_VERSION_PORTOVIEJO = "2026-11-19-cambios";
+export const MENU_VERSION_CHONE = "2026-11-30-longaniza";
+export const MENU_VERSION_PORTOVIEJO = "2026-11-30-longaniza";
 export const DEFAULT_MENU_VERSION = MENU_VERSION_CHONE;
 export const CONTAINER_EXPENSE_DESCRIPTION = "Contenedor";
 export const CONTAINER_EXPENSE_AMOUNT = 0.25;
@@ -188,7 +188,7 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   { id: "corte-costillas-san-luis", name: "COSTILLAS SAN LUIS", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
   { id: "corte-costillas-baby-back", name: "COSTILLAS BABY BACK", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
   { id: "corte-matambre-cerdo", name: "MATAMBRE", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
-  { id: "corte-longa-ahumada", name: "LONGANIZA AHUMADA", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
+  { id: "corte-longa-ahumada", name: "LONGANIZA AHUMADA", category: "CORTES AHUMADOS", price: 6.0, pricingMode: "fixed" },
 
   // CORTES ASADOS
   { id: "corte-t-bone-steak", name: "T-BONE STEAK", category: "CORTES ASADOS", price: 10.0, pricingMode: "fixed" },

@@ -353,6 +353,11 @@ button.danger:hover {
   gap: 2px;
 }
 
+.order-card-slow {
+  border: 3px solid #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+}
+
 .order-card-needs-weight {
   border-color: #dc2626;
   border-width: 2px;
