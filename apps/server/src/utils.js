@@ -11,8 +11,8 @@ export {
 
 export const DEFAULT_RESTAURANT_NAME = "Ahumarte";
 export const BRANCH_SITE_IDS = ["portoviejo", "chone"];
-export const MENU_VERSION_CHONE = "2026-11-30-promos";
-export const MENU_VERSION_PORTOVIEJO = "2026-11-30-promos";
+export const MENU_VERSION_CHONE = "2026-12-06-carta-nombres";
+export const MENU_VERSION_PORTOVIEJO = "2026-12-06-carta-nombres";
 export const DEFAULT_MENU_VERSION = MENU_VERSION_CHONE;
 export const CONTAINER_EXPENSE_DESCRIPTION = "Contenedor";
 export const CONTAINER_EXPENSE_AMOUNT = 0.25;
@@ -166,6 +166,7 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   { id: "bebida-gaseosa-coca-1-3l", name: "GASEOSA LITRERA COCA", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
   { id: "bebida-cerveza-club", name: "CERVEZA CLUB VERDE", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
   { id: "bebida-cerveza-sol", name: "CERVEZA AMSTEL", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
+  { id: "bebida-cerveza-temporada", name: "CERVEZA DE TEMPORADA", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
   { id: "bebida-monster", name: "ENERGIZANTE MONSTER", category: "BEBIDAS", price: 2.5, pricingMode: "fixed" },
   { id: "bebida-solveza", name: "SOLVEZA", category: "BEBIDAS", price: 2.5, pricingMode: "fixed" },
   { id: "bebida-jarra-jugo", name: "JARRA DE JUGO", category: "BEBIDAS", price: 5.0, pricingMode: "fixed" },
@@ -176,7 +177,7 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   { id: "picaditas-picar", name: "PARA PICAR", category: "PICADITAS", price: 4.0, pricingMode: "fixed" },
   { id: "picaditas-gozar", name: "PARA GOZAR", category: "PICADITAS", price: 6.0, pricingMode: "fixed" },
   { id: "picaditas-familiar", name: "PARA ENAMORAR", category: "PICADITAS", price: 10.0, pricingMode: "fixed" },
-  { id: "fuerte-bestia", name: "LA BESTIA", category: "PICADITAS", price: 25.0, pricingMode: "fixed" },
+  { id: "fuerte-bestia", name: "LA BESTIA", category: "PICADITAS", price: 23.0, pricingMode: "fixed" },
   { id: "picaditas-fritas", name: "CAMBIO PAPAS FRITAS", category: "PICADITAS", price: 1.0, pricingMode: "fixed" },
   { id: "picaditas-patacones", name: "CAMBIO PATACONES", category: "PICADITAS", price: 1.0, pricingMode: "fixed" },
 
@@ -185,12 +186,13 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   { id: "fuerte-costillitas", name: "COSTILLITAS", category: "ESPECIALES DE LA CASA", price: 6.0, pricingMode: "fixed" },
   { id: "fuerte-come-solo", name: "COME SOLO", category: "ESPECIALES DE LA CASA", price: 5.0, pricingMode: "fixed" },
   { id: "fuerte-come-bien", name: "COME BIEN", category: "ESPECIALES DE LA CASA", price: 6.0, pricingMode: "fixed" },
-  { id: "especial-bandeja-corporativa", name: "BANDEJA CORPORATIVA", category: "ESPECIALES DE LA CASA", price: 30.0, pricingMode: "fixed" },
-  { id: "fuerte-cambio-arroz", name: "CAMBIO POR CHOCLO", category: "ESPECIALES DE LA CASA", price: 0.5, pricingMode: "fixed" },
-  { id: "fuerte-cambio-frejol", name: "CAMBIO FREJOL", category: "ESPECIALES DE LA CASA", price: 1.0, pricingMode: "fixed" },
+  { id: "especial-bandeja-corporativa", name: "BANDEJA CORPORATIVA", category: "ESPECIALES DE LA CASA", price: 28.0, pricingMode: "fixed" },
+  { id: "fuerte-cambio-arroz", name: "CAMBIO POR CHOCLO", category: "ESPECIALES DE LA CASA", price: 1.0, pricingMode: "fixed" },
+  { id: "fuerte-cambio-frejol", name: "CAMBIO FREJOL", category: "ESPECIALES DE LA CASA", price: 1.5, pricingMode: "fixed" },
 
   // CORTES AHUMADOS
   { id: "corte-alitas-ahumadas", name: "ALITAS AHUMADAS", category: "CORTES AHUMADOS", price: 5.5, pricingMode: "fixed" },
+  { id: "corte-pernil-pollo", name: "PERNIL DE POLLO AHUMADO", category: "CORTES AHUMADOS", price: 6.0, pricingMode: "fixed" },
   { id: "corte-lomo-fino", name: "LOMO FINO", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
   { id: "corte-costillas-san-luis", name: "COSTILLAS SAN LUIS", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
   { id: "corte-costillas-baby-back", name: "COSTILLAS BABY BACK", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
@@ -216,11 +218,12 @@ const DEFAULT_MENU_CHONE_SOURCE = [
 
   // HAMBURGUESAS
   { id: "guesa-pecado-barril", name: "EL PECADO DEL BARRIL", category: "HAMBURGUESAS", price: 5.5, pricingMode: "fixed" },
-  { id: "guesa-chone-en-casa", name: "CHONE EN CASA", category: "HAMBURGUESAS", price: 5.75, pricingMode: "fixed" },
+  { id: "guesa-chone-en-casa", name: "CHONE EN CASA", category: "HAMBURGUESAS", price: 5.5, pricingMode: "fixed" },
 
   // EXTRAS
   { id: "entrada-salsas", name: "SALSA EXTRA", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
   { id: "extra-contenedor", name: "CONTENEDOR", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
+  { id: "extra-para-llevar", name: "PARA LLEVAR", category: "EXTRAS", price: 0.5, pricingMode: "fixed" },
 
   // PORCIONES
   { id: "extra-ensalada", name: "ENSALADA", category: "PORCIONES", price: 0, pricingMode: "fixed" },
@@ -234,16 +237,20 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   { id: "extra-patacones", name: "PATACONES", category: "PORCIONES", price: 1.5, pricingMode: "fixed" },
   { id: "extra-arroz-menestra", name: "ARROZ CON MENESTRA", category: "PORCIONES", price: 2.0, pricingMode: "fixed" },
   { id: "extra-longaniza", name: "LONGANIZA AHUMADA", category: "PORCIONES", price: 2.0, pricingMode: "fixed" },
-  { id: "extra-moro", name: "MORO", category: "PORCIONES", price: 2.0, pricingMode: "fixed" },
+  { id: "extra-moro", name: "MORO", category: "PORCIONES", price: 2.25, pricingMode: "fixed" },
   { id: "extra-papas-fritas", name: "PAPAS FRITAS", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
+  { id: "extra-porcion-papas-fritas", name: "PORCIÓN DE PAPAS FRITAS", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
   { id: "extra-cerdo", name: "CARNE AHUMADA DE CERDO", category: "PORCIONES", price: 2.25, pricingMode: "fixed" },
   { id: "extra-costilla", name: "COSTILLA AHUMADA", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
   { id: "extra-choclo", name: "CHOCLO", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
-  { id: "extra-moro-extrachicloso", name: "MORO EXTRACHICLOSO", category: "PORCIONES", price: 2.75, pricingMode: "fixed" },
-  { id: "extra-moroclo", name: "MORO MIXTO", category: "PORCIONES", price: 3.25, pricingMode: "fixed" },
+  { id: "extra-moro-extrachicloso", name: "MORO EXTRACHICLOSO", category: "PORCIONES", price: 3.25, pricingMode: "fixed" },
+  { id: "extra-moro-choclo-mixto", name: "MORO CHOCLO MIXTO", category: "PORCIONES", price: 3.5, pricingMode: "fixed" },
+  { id: "extra-moroclo", name: "MORO MIXTO", category: "PORCIONES", price: 3.0, pricingMode: "fixed" },
   { id: "extra-choclo-extrachicloso", name: "CHOCLO EXTRACHICLOSO", category: "PORCIONES", price: 3.5, pricingMode: "fixed" },
   { id: "extra-moro-frejol", name: "MORO DE FREJOL ROJO", category: "PORCIONES", price: 3.5, pricingMode: "fixed" },
   { id: "extra-moroclo-extrachicloso", name: "MIXTO EXTRACHICLOSO", category: "PORCIONES", price: 3.75, pricingMode: "fixed" },
+  { id: "extra-porcion-moroclo-extrachicloso", name: "MOROCLO EXTRACHICLOSO", category: "PORCIONES", price: 3.75, pricingMode: "fixed" },
+  { id: "extra-moro-choclo-extrachicloso", name: "MORO CHOCLO EXTRACHICLOSO", category: "PORCIONES", price: 4.25, pricingMode: "fixed" },
 ];
 
 export const DEFAULT_MENU_CHONE = DEFAULT_MENU_CHONE_SOURCE;
