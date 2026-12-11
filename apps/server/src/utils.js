@@ -11,8 +11,8 @@ export {
 
 export const DEFAULT_RESTAURANT_NAME = "Ahumarte";
 export const BRANCH_SITE_IDS = ["portoviejo", "chone"];
-export const MENU_VERSION_CHONE = "2026-12-06-carta-nombres";
-export const MENU_VERSION_PORTOVIEJO = "2026-12-06-carta-nombres";
+export const MENU_VERSION_CHONE = "2026-12-10-porciones";
+export const MENU_VERSION_PORTOVIEJO = "2026-12-10-porciones";
 export const DEFAULT_MENU_VERSION = MENU_VERSION_CHONE;
 export const CONTAINER_EXPENSE_DESCRIPTION = "Contenedor";
 export const CONTAINER_EXPENSE_AMOUNT = 0.25;
@@ -237,20 +237,15 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   { id: "extra-patacones", name: "PATACONES", category: "PORCIONES", price: 1.5, pricingMode: "fixed" },
   { id: "extra-arroz-menestra", name: "ARROZ CON MENESTRA", category: "PORCIONES", price: 2.0, pricingMode: "fixed" },
   { id: "extra-longaniza", name: "LONGANIZA AHUMADA", category: "PORCIONES", price: 2.0, pricingMode: "fixed" },
-  { id: "extra-moro", name: "MORO", category: "PORCIONES", price: 2.25, pricingMode: "fixed" },
-  { id: "extra-papas-fritas", name: "PAPAS FRITAS", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
-  { id: "extra-porcion-papas-fritas", name: "PORCIÓN DE PAPAS FRITAS", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
   { id: "extra-cerdo", name: "CARNE AHUMADA DE CERDO", category: "PORCIONES", price: 2.25, pricingMode: "fixed" },
   { id: "extra-costilla", name: "COSTILLA AHUMADA", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
-  { id: "extra-choclo", name: "CHOCLO", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
-  { id: "extra-moro-extrachicloso", name: "MORO EXTRACHICLOSO", category: "PORCIONES", price: 3.25, pricingMode: "fixed" },
-  { id: "extra-moro-choclo-mixto", name: "MORO CHOCLO MIXTO", category: "PORCIONES", price: 3.5, pricingMode: "fixed" },
-  { id: "extra-moroclo", name: "MORO MIXTO", category: "PORCIONES", price: 3.0, pricingMode: "fixed" },
-  { id: "extra-choclo-extrachicloso", name: "CHOCLO EXTRACHICLOSO", category: "PORCIONES", price: 3.5, pricingMode: "fixed" },
-  { id: "extra-moro-frejol", name: "MORO DE FREJOL ROJO", category: "PORCIONES", price: 3.5, pricingMode: "fixed" },
-  { id: "extra-moroclo-extrachicloso", name: "MIXTO EXTRACHICLOSO", category: "PORCIONES", price: 3.75, pricingMode: "fixed" },
-  { id: "extra-porcion-moroclo-extrachicloso", name: "MOROCLO EXTRACHICLOSO", category: "PORCIONES", price: 3.75, pricingMode: "fixed" },
-  { id: "extra-moro-choclo-extrachicloso", name: "MORO CHOCLO EXTRACHICLOSO", category: "PORCIONES", price: 4.25, pricingMode: "fixed" },
+  { id: "extra-porcion-papas-fritas", name: "PORCION DE PAPAS FRITAS", category: "PORCIONES", price: 2.5, pricingMode: "fixed" },
+  { id: "extra-moro", name: "MORO", category: "PORCIONES", price: 2.25, pricingMode: "fixed" },
+  { id: "extra-moro-extrachicloso", name: "MORO EXTRACHICLOSO", category: "PORCIONES", price: 3.75, pricingMode: "fixed" },
+  { id: "extra-moroclo", name: "MOROCLO", category: "PORCIONES", price: 2.75, pricingMode: "fixed" },
+  { id: "extra-porcion-moroclo-extrachicloso", name: "MOROCLO EXTRACHICLOSO", category: "PORCIONES", price: 4.0, pricingMode: "fixed" },
+  { id: "extra-moro-choclo-mixto", name: "MORO CHOCLO (MIXTO)", category: "PORCIONES", price: 4.5, pricingMode: "fixed" },
+  { id: "extra-moro-frejol", name: "MORO DE FREJOL ROJO", category: "PORCIONES", price: 4.0, pricingMode: "fixed" },
 ];
 
 export const DEFAULT_MENU_CHONE = DEFAULT_MENU_CHONE_SOURCE;
