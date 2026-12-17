@@ -89,11 +89,11 @@ function isDashboardSnapshot(value) {
 const PUBLIC_DASHBOARD_PIN = "040420";
 const ADMIN_ACCESS_PIN = "0000";
 const PROMO_RESULT_ROWS = [
-  { id: "promo-lunes-costillitas", label: "Lunes · De costillitas", detail: "2 costillitas · $10" },
-  { id: "promo-martes-goce", label: "Martes · De goce", detail: "2 picaditas para gozar · $10" },
-  { id: "promo-miercoles-coronar", label: "Miércoles · Para coronar", detail: "1 para enamorar + 2 moros + cola 1 lt · $13" },
+  { id: "promo-martes-goce", label: "Lunes · De goce", detail: "2 picaditas para gozar · $10" },
+  { id: "promo-lunes-costillitas", label: "Martes · De costillitas", detail: "2 costillitas · $10" },
+  { id: "promo-miercoles-coronar", label: "Miércoles · Para coronar", detail: "1 para enamorar + 2 moros + cola 1 lt · $13.50" },
   { id: "promo-jueves-comer-bien", label: "Jueves · De comer bien", detail: "2 come bien · $10" },
-  { id: "promo-mes-pernil", label: "Promo del mes", detail: "2 pernil de pollo ahumado · $9.50" },
+  { id: "promo-mes-pernil", label: "Promo del mes", detail: "2 pernil de pollo ahumado · $8.50" },
 ];
 const ADMIN_DASHBOARD_LINK_TARGET = "__admin-dashboard-link__";
 const PROTECTED_NAV_VIEW_IDS = new Set(["stats", "history"]);
@@ -705,6 +705,7 @@ function isSlowCutCategory(category) {
   const value = `${category ?? ""}`.trim().toUpperCase();
   return (
     value === "ASADOS" ||
+    value === "POLLO" ||
     value === "CORTES ASADOS" ||
     value === "CORTES AHUMADOS" ||
     value === "HAMBURGUESAS"

@@ -11,8 +11,8 @@ export {
 
 export const DEFAULT_RESTAURANT_NAME = "Ahumarte";
 export const BRANCH_SITE_IDS = ["portoviejo", "chone"];
-export const MENU_VERSION_CHONE = "2026-12-10-porciones";
-export const MENU_VERSION_PORTOVIEJO = "2026-12-10-porciones";
+export const MENU_VERSION_CHONE = "2026-12-17-carta";
+export const MENU_VERSION_PORTOVIEJO = "2026-12-17-carta";
 export const DEFAULT_MENU_VERSION = MENU_VERSION_CHONE;
 export const CONTAINER_EXPENSE_DESCRIPTION = "Contenedor";
 export const CONTAINER_EXPENSE_AMOUNT = 0.25;
@@ -134,96 +134,32 @@ export function createContainerExpense(quantity = 1) {
 }
 
 const DEFAULT_MENU_CHONE_SOURCE = [
-  // PROMOCIONES
-  { id: "promo-lunes-costillitas", name: "DE COSTILLITAS (2 COSTILLITAS)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
-  { id: "promo-martes-goce", name: "DE GOCE (2 PICADITAS PARA GOZAR)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
-  { id: "promo-miercoles-coronar", name: "PARA CORONAR (1 PARA ENAMORAR + 2 MOROS + COLA SABORES 1LT)", category: "PROMOCIONES", price: 13.0, pricingMode: "fixed" },
-  { id: "promo-jueves-comer-bien", name: "DE COMER BIEN (2 COME BIEN)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
-  { id: "promo-mes-pernil", name: "PROMO DEL MES (2 PERNIL DE POLLO AHUMADO)", category: "PROMOCIONES", price: 9.5, pricingMode: "fixed" },
-
   // ENTRADAS
   { id: "entrada-patacones-chicle", name: "PATACONES CON CHICLE", category: "ENTRADAS", price: 3.0, pricingMode: "fixed" },
   { id: "entrada-maduro-chicle", name: "MADUROS CON CHICLE", category: "ENTRADAS", price: 3.0, pricingMode: "fixed" },
   { id: "entrada-salchipapa", name: "SALCHIPAPA", category: "ENTRADAS", price: 3.0, pricingMode: "fixed" },
   { id: "entrada-papas-cheddar", name: "PAPAS CHEDDAR", category: "ENTRADAS", price: 3.0, pricingMode: "fixed" },
 
-  // POSTRES
-  { id: "postre-cheesecake-vaquita", name: "PAVE DE LECHE VAQUITA", category: "POSTRES", price: 2.0, pricingMode: "fixed" },
-  { id: "postre-cheesecake-maracuya", name: "CHEESECAKE DE MARACUYA", category: "POSTRES", price: 2.0, pricingMode: "fixed" },
-  { id: "postre-cheesecake-frutos-rojos", name: "CHEESECAKE DE FRUTOS ROJOS", category: "POSTRES", price: 2.0, pricingMode: "fixed" },
-
   // BEBIDAS
   { id: "bebida-cafe", name: "CAFE PASADO", category: "BEBIDAS", price: 0.5, pricingMode: "fixed" },
   { id: "bebida-del-valle", name: "DEL VALLE", category: "BEBIDAS", price: 0.5, pricingMode: "fixed" },
   { id: "bebida-gaseosa-personal", name: "GASEOSA PERSONAL", category: "BEBIDAS", price: 0.75, pricingMode: "fixed" },
   { id: "bebida-fuze-te", name: "TE HELADO", category: "BEBIDAS", price: 0.75, pricingMode: "fixed" },
-  { id: "bebida-fuze-te-litro", name: "FUZE TE LITRO", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
   { id: "bebida-agua-mineral", name: "AGUA GASIFICADA", category: "BEBIDAS", price: 1.0, pricingMode: "fixed" },
   { id: "bebida-agua", name: "AGUA NATURAL", category: "BEBIDAS", price: 1.0, pricingMode: "fixed" },
   { id: "bebida-jugo-natural", name: "JUGO NATURAL", category: "BEBIDAS", price: 1.0, pricingMode: "fixed" },
   { id: "bebida-gaseosa-1l", name: "GASEOSA LITRERA SABORES", category: "BEBIDAS", price: 1.0, pricingMode: "fixed" },
-  { id: "bebida-jugo-frozen", name: "JUGO FROZEN", category: "BEBIDAS", price: 1.5, pricingMode: "fixed" },
+  { id: "bebida-fuze-te-litro", name: "TE HELADO 1L", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
   { id: "bebida-gaseosa-coca-1-3l", name: "GASEOSA LITRERA COCA", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
-  { id: "bebida-cerveza-club", name: "CERVEZA CLUB VERDE", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
-  { id: "bebida-cerveza-sol", name: "CERVEZA AMSTEL", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
   { id: "bebida-cerveza-temporada", name: "CERVEZA DE TEMPORADA", category: "BEBIDAS", price: 2.0, pricingMode: "fixed" },
   { id: "bebida-monster", name: "ENERGIZANTE MONSTER", category: "BEBIDAS", price: 2.5, pricingMode: "fixed" },
-  { id: "bebida-solveza", name: "SOLVEZA", category: "BEBIDAS", price: 2.5, pricingMode: "fixed" },
   { id: "bebida-jarra-jugo", name: "JARRA DE JUGO", category: "BEBIDAS", price: 5.0, pricingMode: "fixed" },
   { id: "bebida-jarra-sangria", name: "JARRA DE SANGRIA", category: "BEBIDAS", price: 10.0, pricingMode: "fixed" },
 
-  // PICADITAS
-  { id: "picaditas-probar", name: "PARA PROBAR", category: "PICADITAS", price: 3.0, pricingMode: "fixed" },
-  { id: "picaditas-picar", name: "PARA PICAR", category: "PICADITAS", price: 4.0, pricingMode: "fixed" },
-  { id: "picaditas-gozar", name: "PARA GOZAR", category: "PICADITAS", price: 6.0, pricingMode: "fixed" },
-  { id: "picaditas-familiar", name: "PARA ENAMORAR", category: "PICADITAS", price: 10.0, pricingMode: "fixed" },
-  { id: "fuerte-bestia", name: "LA BESTIA", category: "PICADITAS", price: 23.0, pricingMode: "fixed" },
-  { id: "picaditas-fritas", name: "CAMBIO PAPAS FRITAS", category: "PICADITAS", price: 1.0, pricingMode: "fixed" },
-  { id: "picaditas-patacones", name: "CAMBIO PATACONES", category: "PICADITAS", price: 1.0, pricingMode: "fixed" },
-
-  // ESPECIALES DE LA CASA
-  { id: "fuerte-taco-taco", name: "TACO TACO", category: "ESPECIALES DE LA CASA", price: 3.0, pricingMode: "fixed" },
-  { id: "fuerte-costillitas", name: "COSTILLITAS", category: "ESPECIALES DE LA CASA", price: 6.0, pricingMode: "fixed" },
-  { id: "fuerte-come-solo", name: "COME SOLO", category: "ESPECIALES DE LA CASA", price: 5.0, pricingMode: "fixed" },
-  { id: "fuerte-come-bien", name: "COME BIEN", category: "ESPECIALES DE LA CASA", price: 6.0, pricingMode: "fixed" },
-  { id: "especial-bandeja-corporativa", name: "BANDEJA CORPORATIVA", category: "ESPECIALES DE LA CASA", price: 28.0, pricingMode: "fixed" },
-  { id: "fuerte-cambio-arroz", name: "CAMBIO POR CHOCLO", category: "ESPECIALES DE LA CASA", price: 1.0, pricingMode: "fixed" },
-  { id: "fuerte-cambio-frejol", name: "CAMBIO FREJOL", category: "ESPECIALES DE LA CASA", price: 1.5, pricingMode: "fixed" },
-
-  // CORTES AHUMADOS
-  { id: "corte-alitas-ahumadas", name: "ALITAS AHUMADAS", category: "CORTES AHUMADOS", price: 5.5, pricingMode: "fixed" },
-  { id: "corte-pernil-pollo", name: "PERNIL DE POLLO AHUMADO", category: "CORTES AHUMADOS", price: 6.0, pricingMode: "fixed" },
-  { id: "corte-lomo-fino", name: "LOMO FINO", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
-  { id: "corte-costillas-san-luis", name: "COSTILLAS SAN LUIS", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
-  { id: "corte-costillas-baby-back", name: "COSTILLAS BABY BACK", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
-  { id: "corte-matambre-cerdo", name: "MATAMBRE", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
-  { id: "corte-longa-ahumada", name: "LONGANIZA AHUMADA", category: "CORTES AHUMADOS", price: 6.0, pricingMode: "fixed" },
-
-  // CORTES ASADOS
-  { id: "corte-t-bone-steak", name: "T-BONE STEAK", category: "CORTES ASADOS", price: 10.0, pricingMode: "fixed" },
-  { id: "corte-ribeye", name: "RIBEYE STEAK", category: "CORTES ASADOS", price: 10.0, pricingMode: "fixed" },
-  { id: "corte-panceta-cerdo", name: "PANCETA", category: "CORTES ASADOS", price: 10.0, pricingMode: "fixed" },
-
-  // ASADOS
-  { id: "corte-filete-pechuga-pollo", name: "FILETE DE POLLO", category: "ASADOS", price: 5.75, pricingMode: "fixed" },
-  { id: "asado-picadita-pollo", name: "PICADITA DE POLLO", category: "ASADOS", price: 6.0, pricingMode: "fixed" },
-  { id: "asado-cerdo", name: "CARNE DE CERDO", category: "ASADOS", price: 5.75, pricingMode: "fixed" },
-  { id: "asado-chuleta-cerdo", name: "CHULETA DE CERDO", category: "ASADOS", price: 5.75, pricingMode: "fixed" },
-  { id: "asado-res", name: "CARNE DE RES", category: "ASADOS", price: 6.75, pricingMode: "fixed" },
-  { id: "asado-cambio-arroz-menestra", name: "CAMBIO MORO", category: "ASADOS", price: 1.0, pricingMode: "fixed" },
-  { id: "asado-cambio-papas-fritas", name: "CAMBIO PAPA FRITA", category: "ASADOS", price: 1.0, pricingMode: "fixed" },
-  { id: "asado-cambio-patacones", name: "CAMBIO PATACONES", category: "ASADOS", price: 1.0, pricingMode: "fixed" },
-  { id: "asado-cambio-moro-choclo", name: "CAMBIO MORO CHOCLO", category: "ASADOS", price: 1.5, pricingMode: "fixed" },
-  { id: "asado-cambio-moro-frejol", name: "CAMBIO MORO FREJOL", category: "ASADOS", price: 1.5, pricingMode: "fixed" },
-
-  // HAMBURGUESAS
-  { id: "guesa-pecado-barril", name: "EL PECADO DEL BARRIL", category: "HAMBURGUESAS", price: 5.5, pricingMode: "fixed" },
-  { id: "guesa-chone-en-casa", name: "CHONE EN CASA", category: "HAMBURGUESAS", price: 5.5, pricingMode: "fixed" },
-
-  // EXTRAS
-  { id: "entrada-salsas", name: "SALSA EXTRA", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
-  { id: "extra-contenedor", name: "CONTENEDOR", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
-  { id: "extra-para-llevar", name: "PARA LLEVAR", category: "EXTRAS", price: 0.5, pricingMode: "fixed" },
+  // POSTRES
+  { id: "postre-cheesecake-vaquita", name: "PAVE DE LECHE VAQUITA", category: "POSTRES", price: 2.0, pricingMode: "fixed" },
+  { id: "postre-cheesecake-maracuya", name: "CHEESECAKE DE MARACUYA", category: "POSTRES", price: 2.0, pricingMode: "fixed" },
+  { id: "postre-cheesecake-frutos-rojos", name: "CHEESECAKE DE FRUTOS ROJOS", category: "POSTRES", price: 2.0, pricingMode: "fixed" },
 
   // PORCIONES
   { id: "extra-ensalada", name: "ENSALADA", category: "PORCIONES", price: 0, pricingMode: "fixed" },
@@ -245,25 +181,78 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   { id: "extra-moroclo", name: "MOROCLO", category: "PORCIONES", price: 2.75, pricingMode: "fixed" },
   { id: "extra-porcion-moroclo-extrachicloso", name: "MOROCLO EXTRACHICLOSO", category: "PORCIONES", price: 4.0, pricingMode: "fixed" },
   { id: "extra-moro-choclo-mixto", name: "MORO CHOCLO (MIXTO)", category: "PORCIONES", price: 4.5, pricingMode: "fixed" },
-  { id: "extra-moro-frejol", name: "MORO DE FREJOL ROJO", category: "PORCIONES", price: 4.0, pricingMode: "fixed" },
+
+  // PICADITAS
+  { id: "picaditas-probar", name: "PARA PROBAR", category: "PICADITAS", price: 3.0, pricingMode: "fixed" },
+  { id: "picaditas-picar", name: "PARA PICAR", category: "PICADITAS", price: 4.0, pricingMode: "fixed" },
+  { id: "picaditas-gozar", name: "PARA GOZAR", category: "PICADITAS", price: 6.0, pricingMode: "fixed" },
+  { id: "picaditas-familiar", name: "PARA ENAMORAR", category: "PICADITAS", price: 10.0, pricingMode: "fixed" },
+  { id: "picaditas-fritas", name: "CAMBIO PAPAS FRITAS", category: "PICADITAS", price: 1.0, pricingMode: "fixed" },
+  { id: "picaditas-patacones", name: "CAMBIO PATACONES", category: "PICADITAS", price: 1.0, pricingMode: "fixed" },
+  { id: "fuerte-bestia", name: "LA BESTIA", category: "PICADITAS", price: 23.0, pricingMode: "fixed" },
+  { id: "especial-bandeja-corporativa", name: "BANDEJA CORPORATIVA", category: "PICADITAS", price: 28.0, pricingMode: "fixed" },
+
+  // ESPECIALES DE LA CASA
+  { id: "fuerte-taco-taco", name: "TACO TACO", category: "ESPECIALES DE LA CASA", price: 3.0, pricingMode: "fixed" },
+  { id: "fuerte-costillitas", name: "COSTILLITAS", category: "ESPECIALES DE LA CASA", price: 6.0, pricingMode: "fixed" },
+  { id: "fuerte-come-solo", name: "COME SOLO", category: "ESPECIALES DE LA CASA", price: 5.0, pricingMode: "fixed" },
+  { id: "fuerte-come-bien", name: "COME BIEN", category: "ESPECIALES DE LA CASA", price: 6.0, pricingMode: "fixed" },
+  { id: "fuerte-cambio-arroz", name: "CAMBIO POR CHOCLO", category: "ESPECIALES DE LA CASA", price: 1.0, pricingMode: "fixed" },
+
+  // HAMBURGUESAS
+  { id: "guesa-pecado-barril", name: "EL PECADO DEL BARRIL", category: "HAMBURGUESAS", price: 5.5, pricingMode: "fixed" },
+  { id: "guesa-chone-en-casa", name: "CHONE EN CASA", category: "HAMBURGUESAS", price: 5.5, pricingMode: "fixed" },
+
+  // CORTES AHUMADOS
+  { id: "corte-longa-ahumada", name: "LONGANIZA AHUMADA", category: "CORTES AHUMADOS", price: 6.0, pricingMode: "fixed" },
+  { id: "corte-lomo-fino", name: "LOMO FINO", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
+  { id: "corte-costillas-san-luis", name: "COSTILLAS SAN LUIS", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
+  { id: "corte-costillas-baby-back", name: "COSTILLAS BABY BACK", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
+  { id: "corte-matambre-cerdo", name: "MATAMBRE", category: "CORTES AHUMADOS", price: 10.0, pricingMode: "fixed" },
+
+  // CORTES ASADOS
+  { id: "corte-t-bone-steak", name: "T-BONE STEAK", category: "CORTES ASADOS", price: 10.0, pricingMode: "fixed" },
+  { id: "corte-ribeye", name: "RIBEYE STEAK", category: "CORTES ASADOS", price: 10.0, pricingMode: "fixed" },
+  { id: "corte-panceta-cerdo", name: "PANCETA", category: "CORTES ASADOS", price: 10.0, pricingMode: "fixed" },
+
+  // POLLO
+  { id: "asado-picadita-pollo", name: "PICADITA DE POLLO", category: "POLLO", price: 6.0, pricingMode: "fixed" },
+  { id: "corte-filete-pechuga-pollo", name: "FILETE DE POLLO", category: "POLLO", price: 6.0, pricingMode: "fixed" },
+  { id: "corte-alitas-ahumadas", name: "ALITAS AHUMADAS", category: "POLLO", price: 5.5, pricingMode: "fixed" },
+  { id: "corte-pernil-pollo", name: "PERNIL DE POLLO AHUMADO", category: "POLLO", price: 5.0, pricingMode: "fixed" },
+
+  // EXTRAS
+  { id: "entrada-salsas", name: "SALSA EXTRA", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
+  { id: "extra-contenedor", name: "CONTENEDOR", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
+
+  // PARA LLEVAR
+  { id: "extra-para-llevar", name: "PARA LLEVAR", category: "PARA LLEVAR", price: 0.5, pricingMode: "fixed" },
+
+  // PROMOCIONES
+  { id: "promo-martes-goce", name: "LUNES: DE GOCE (2 PICADITAS PARA GOZAR)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
+  { id: "promo-lunes-costillitas", name: "MARTES: DE COSTILLITAS (2 COSTILLITAS)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
+  { id: "promo-miercoles-coronar", name: "MIERCOLES: PARA CORONAR (1 PARA ENAMORAR + 2 MOROS + COLA SABORES 1LT)", category: "PROMOCIONES", price: 13.5, pricingMode: "fixed" },
+  { id: "promo-jueves-comer-bien", name: "JUEVES: DE COMER BIEN (2 COME BIEN)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
+  { id: "promo-mes-pernil", name: "PROMO DEL MES (2 PERNIL DE POLLO AHUMADO)", category: "PROMOCIONES", price: 8.5, pricingMode: "fixed" },
 ];
 
 export const DEFAULT_MENU_CHONE = DEFAULT_MENU_CHONE_SOURCE;
 
 /** Orden fijo de categorías en la carta (app mesero / caja). */
 export const MENU_CATEGORY_ORDER = [
-  "PROMOCIONES",
   "ENTRADAS",
-  "POSTRES",
   "BEBIDAS",
+  "POSTRES",
+  "PORCIONES",
   "PICADITAS",
   "ESPECIALES DE LA CASA",
+  "HAMBURGUESAS",
   "CORTES AHUMADOS",
   "CORTES ASADOS",
-  "ASADOS",
-  "HAMBURGUESAS",
+  "POLLO",
   "EXTRAS",
-  "PORCIONES",
+  "PARA LLEVAR",
+  "PROMOCIONES",
 ];
 
 /** @deprecated Usa getDefaultMenuForBranch(branchSiteId) */

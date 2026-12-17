@@ -29,8 +29,8 @@ const SERVICE_OPTIONS = [
 ];
 const PROMO_UNLOCK_PIN = '0000';
 const PROMO_RULES = {
-  'promo-lunes-costillitas': { weekday: 1, dayLabel: 'Lunes' },
-  'promo-martes-goce': { weekday: 2, dayLabel: 'Martes' },
+  'promo-martes-goce': { weekday: 1, dayLabel: 'Lunes' },
+  'promo-lunes-costillitas': { weekday: 2, dayLabel: 'Martes' },
   'promo-miercoles-coronar': { weekday: 3, dayLabel: 'Miércoles', noTakeaway: true },
   'promo-jueves-comer-bien': { weekday: 4, dayLabel: 'Jueves' },
   'promo-mes-pernil': { weekday: null, dayLabel: 'Promo del mes' },
@@ -216,18 +216,19 @@ export default function App() {
   );
 
   const MENU_SECTION_ORDER = [
-    { group: '', category: 'PROMOCIONES' },
     { group: '', category: 'ENTRADAS' },
-    { group: '', category: 'POSTRES' },
     { group: '', category: 'BEBIDAS' },
+    { group: '', category: 'POSTRES' },
+    { group: '', category: 'PORCIONES' },
     { group: '', category: 'PICADITAS' },
     { group: '', category: 'ESPECIALES DE LA CASA' },
+    { group: '', category: 'HAMBURGUESAS' },
     { group: '', category: 'CORTES AHUMADOS' },
     { group: '', category: 'CORTES ASADOS' },
-    { group: '', category: 'ASADOS' },
-    { group: '', category: 'HAMBURGUESAS' },
+    { group: '', category: 'POLLO' },
     { group: '', category: 'EXTRAS' },
-    { group: '', category: 'PORCIONES' },
+    { group: '', category: 'PARA LLEVAR' },
+    { group: '', category: 'PROMOCIONES' },
   ];
 
   const menuSections = useMemo(() => {
