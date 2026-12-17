@@ -10,6 +10,7 @@ import {
 import {
     CONTAINER_EXPENSE_AMOUNT,
     CONTAINER_EXPENSE_DESCRIPTION,
+    calculateTakeawaySurcharge,
     createContainerExpense,
     formatOrderLocation,
     getKitchenDispatchItems,
@@ -4279,6 +4280,20 @@ function App() {
                         ))}
                       </div>
                     ) : null}
+                    {calculateTakeawaySurcharge(
+                      order.items,
+                      resolveOrderServiceType(order),
+                    ) > 0 ? (
+                      <p>
+                        Para llevar:{" "}
+                        {formatCurrency(
+                          calculateTakeawaySurcharge(
+                            order.items,
+                            resolveOrderServiceType(order),
+                          ),
+                        )}
+                      </p>
+                    ) : null}
                     <p className="total">
                       Total: {formatCurrency(order.total)}
                     </p>
@@ -6051,6 +6066,22 @@ function App() {
             ) : null}
 
             <div className="payment-summary">
+              {calculateTakeawaySurcharge(
+                payingOrder.items,
+                resolveOrderServiceType(payingOrder),
+              ) > 0 ? (
+                <p>
+                  Para llevar:{" "}
+                  <strong>
+                    {formatCurrency(
+                      calculateTakeawaySurcharge(
+                        payingOrder.items,
+                        resolveOrderServiceType(payingOrder),
+                      ),
+                    )}
+                  </strong>
+                </p>
+              ) : null}
               <p>
                 Total: <strong>{formatCurrency(payingOrder.total)}</strong>
               </p>

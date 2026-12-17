@@ -8,6 +8,7 @@ import {
     getMenuVersionKey,
     isValidBranchSiteId,
     calculateExpensesTotal,
+    calculateTakeawaySurcharge,
     capPaymentsToOrderLimit,
     defaultTableForServiceType,
     inferServiceTypeFromTable,
@@ -581,6 +582,7 @@ export async function initializeDatabase() {
   await syncMenuForBranch(branchSiteId);
   await repairMispricedOpenOrders();
   await repriceOpenOrdersNowFixed();
+  await applyTakeawaySurchargeToOpenOrders();
 }
 
 async function resolveMenuBranchId() {
@@ -820,8 +822,15 @@ export async function updateOrderWithItems(orderId, order) {
   const nextExpenses = Array.isArray(order.expenses)
     ? normalizeOrderExpenses(order.expenses)
     : normalizeOrderExpenses(currentOrder.expenses);
+  const nextServiceTypeForTotal = order.serviceType != null
+    ? normalizeServiceType(order.serviceType)
+    : currentOrder.serviceType;
   const itemsTotal = roundMoney((Array.isArray(order.items) ? order.items : []).reduce((acc, item) => acc + Number(item.subtotal ?? 0), 0));
-  const normalizedTotal = roundMoney(itemsTotal + calculateExpensesTotal(nextExpenses));
+  const normalizedTotal = roundMoney(
+    itemsTotal +
+      calculateExpensesTotal(nextExpenses) +
+      calculateTakeawaySurcharge(order.items, nextServiceTypeForTotal),
+  );
   const paidAmount = roundMoney(currentOrder.paidAmount ?? 0);
 
   if (currentOrder.status === 'paid') {
@@ -1365,6 +1374,29 @@ async function repairMispricedOpenOrders() {
      ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
     [migrationKey, 'done']
   );
+}
+
+async function applyTakeawaySurchargeToOpenOrders() {
+  const orders = await all(`
+    SELECT id, service_type AS serviceType, table_number AS tableNumber, paid_amount AS paidAmount, expenses_json AS expensesJson, total
+    FROM orders
+    WHERE status IN ('pending', 'partial')
+  `);
+
+  for (const order of orders) {
+    const items = await listOrderItems(order.id);
+    const expenses = normalizeOrderExpenses(parseJsonArray(order.expensesJson));
+    const serviceType = resolveOrderServiceType(order);
+    const total = roundMoney(
+      items.reduce((acc, item) => acc + Number(item.subtotal ?? 0), 0) +
+        calculateExpensesTotal(expenses) +
+        calculateTakeawaySurcharge(items, serviceType),
+    );
+    const paidAmount = roundMoney(order.paidAmount ?? 0);
+    if (paidAmount > total) continue;
+    if (roundMoney(order.total ?? 0) === total) continue;
+    await run('UPDATE orders SET total = ? WHERE id = ?', [total, order.id]);
+  }
 }
 
 async function repriceOpenOrdersNowFixed() {

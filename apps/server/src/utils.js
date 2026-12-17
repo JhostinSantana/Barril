@@ -11,8 +11,8 @@ export {
 
 export const DEFAULT_RESTAURANT_NAME = "Ahumarte";
 export const BRANCH_SITE_IDS = ["portoviejo", "chone"];
-export const MENU_VERSION_CHONE = "2026-12-17-carta";
-export const MENU_VERSION_PORTOVIEJO = "2026-12-17-carta";
+export const MENU_VERSION_CHONE = "2026-12-17-para-llevar";
+export const MENU_VERSION_PORTOVIEJO = "2026-12-17-para-llevar";
 export const DEFAULT_MENU_VERSION = MENU_VERSION_CHONE;
 export const CONTAINER_EXPENSE_DESCRIPTION = "Contenedor";
 export const CONTAINER_EXPENSE_AMOUNT = 0.25;
@@ -225,9 +225,6 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   { id: "entrada-salsas", name: "SALSA EXTRA", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
   { id: "extra-contenedor", name: "CONTENEDOR", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
 
-  // PARA LLEVAR
-  { id: "extra-para-llevar", name: "PARA LLEVAR", category: "PARA LLEVAR", price: 0.5, pricingMode: "fixed" },
-
   // PROMOCIONES
   { id: "promo-martes-goce", name: "LUNES: DE GOCE (2 PICADITAS PARA GOZAR)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
   { id: "promo-lunes-costillitas", name: "MARTES: DE COSTILLITAS (2 COSTILLITAS)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
@@ -251,7 +248,6 @@ export const MENU_CATEGORY_ORDER = [
   "CORTES ASADOS",
   "POLLO",
   "EXTRAS",
-  "PARA LLEVAR",
   "PROMOCIONES",
 ];
 
@@ -564,7 +560,50 @@ export function calculateExpensesTotal(expenses = []) {
   );
 }
 
-export function calculateOrderTotal(items, menu, expenses = []) {
+const TAKEAWAY_PLATE_CATEGORIES = new Set([
+  "PICADITAS",
+  "ESPECIALES DE LA CASA",
+  "HAMBURGUESAS",
+  "CORTES AHUMADOS",
+  "CORTES ASADOS",
+  "POLLO",
+]);
+
+const TAKEAWAY_PROMO_FEES = {
+  "promo-martes-goce": 0.5,
+  "promo-lunes-costillitas": 1,
+  "promo-miercoles-coronar": 0,
+  "promo-jueves-comer-bien": 1,
+  "promo-mes-pernil": 1,
+};
+
+export function calculateTakeawaySurcharge(items, serviceType) {
+  if (!isPickupServiceType(serviceType)) return 0;
+
+  let total = 0;
+  for (const item of Array.isArray(items) ? items : []) {
+    const quantity = Math.max(0, Number(item?.quantity) || 0);
+    if (quantity <= 0) continue;
+
+    const menuItemId = `${item?.menuItemId ?? item?.id ?? ""}`.trim();
+    if (Object.prototype.hasOwnProperty.call(TAKEAWAY_PROMO_FEES, menuItemId)) {
+      total += TAKEAWAY_PROMO_FEES[menuItemId] * quantity;
+      continue;
+    }
+
+    const name = `${item?.name ?? ""}`.trim().toUpperCase();
+    if (name.startsWith("CAMBIO")) continue;
+
+    const category = `${item?.category ?? ""}`.trim().toUpperCase();
+    if (TAKEAWAY_PLATE_CATEGORIES.has(category)) {
+      total += 0.5 * quantity;
+    }
+  }
+
+  return roundMoney(total);
+}
+
+export function calculateOrderTotal(items, menu, expenses = [], serviceType = null) {
   const itemsTotal = items.reduce((acc, item) => {
     const menuItem = menu.find((m) => m.id === item.menuItemId);
     const resolvedSubtotal = hasProvidedMoney(item.subtotal)
@@ -573,7 +612,11 @@ export function calculateOrderTotal(items, menu, expenses = []) {
     return acc + resolvedSubtotal;
   }, 0);
 
-  return roundMoney(itemsTotal + calculateExpensesTotal(expenses));
+  return roundMoney(
+    itemsTotal +
+      calculateExpensesTotal(expenses) +
+      calculateTakeawaySurcharge(items, serviceType),
+  );
 }
 
 function normalizeItemNotes(value) {

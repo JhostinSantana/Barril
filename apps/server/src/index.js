@@ -1092,7 +1092,7 @@ app.post("/api/orders", async (req, res, next) => {
     }));
 
     const summarizedItems = summarizeItems(normalizedItems, menu);
-    const total = calculateOrderTotal(summarizedItems, menu, expenses);
+    const total = calculateOrderTotal(summarizedItems, menu, expenses, serviceType);
     const order = {
       id: `COM-${nanoid(6).toUpperCase()}`,
       clientName,
@@ -1234,6 +1234,7 @@ app.patch("/api/orders/:orderId", async (req, res, next) => {
       summarizedItems,
       menu,
       expenses ?? currentOrder.expenses ?? [],
+      serviceType ?? currentOrder.serviceType,
     );
     const updatedOrder = await updateOrderWithItems(orderId, {
       clientName,
