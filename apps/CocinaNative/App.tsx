@@ -1240,11 +1240,11 @@ const OrderCard = memo(function OrderCard({
       ]}
     >
       <View style={[styles.cardTop, {backgroundColor: style.accent, borderColor: style.color}]}>
-        <View style={{flex: 1}}>
-          <Text style={styles.customer} numberOfLines={1}>
+        <View style={styles.cardTopText}>
+          <Text style={styles.customer}>
             {item.nombreCliente}
           </Text>
-          <Text style={styles.cardMeta} numberOfLines={2}>
+          <Text style={styles.cardMeta}>
             Cola #{queuePosition} • {getPedidoLocationLabel(item)} • {style.label} •{' '}
             {item.horaRecibido}
           </Text>
@@ -1689,10 +1689,15 @@ const styles = StyleSheet.create({
     gap: 12,
     alignItems: 'flex-start',
   },
+  cardTopText: {
+    flex: 1,
+    minWidth: 0,
+  },
   customer: {
     color: '#2f2016',
     fontSize: 18,
     fontWeight: '900',
+    flexShrink: 1,
   },
   cardMeta: {
     color: 'rgba(47,32,22,0.75)',

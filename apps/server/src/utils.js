@@ -11,8 +11,8 @@ export {
 
 export const DEFAULT_RESTAURANT_NAME = "Ahumarte";
 export const BRANCH_SITE_IDS = ["portoviejo", "chone"];
-export const MENU_VERSION_CHONE = "2026-12-17-para-llevar";
-export const MENU_VERSION_PORTOVIEJO = "2026-12-17-para-llevar";
+export const MENU_VERSION_CHONE = "2027-01-01-para-llevar";
+export const MENU_VERSION_PORTOVIEJO = "2027-01-01-para-llevar";
 export const DEFAULT_MENU_VERSION = MENU_VERSION_CHONE;
 export const CONTAINER_EXPENSE_DESCRIPTION = "Contenedor";
 export const CONTAINER_EXPENSE_AMOUNT = 0.25;
@@ -102,6 +102,8 @@ export function isBarOrDessertItem(item) {
 }
 
 export function isKitchenDispatchItem(item, serviceType) {
+  const menuItemId = foldKitchenText(item?.menuItemId ?? item?.id);
+  if (menuItemId === "extra-para-llevar") return false;
   if (isPickupServiceType(serviceType)) {
     return true;
   }
@@ -224,6 +226,7 @@ const DEFAULT_MENU_CHONE_SOURCE = [
   // EXTRAS
   { id: "entrada-salsas", name: "SALSA EXTRA", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
   { id: "extra-contenedor", name: "CONTENEDOR", category: "EXTRAS", price: 0.25, pricingMode: "fixed" },
+  { id: "extra-para-llevar", name: "PARA LLEVAR", category: "EXTRAS", price: 0.5, pricingMode: "fixed" },
 
   // PROMOCIONES
   { id: "promo-martes-goce", name: "LUNES: DE GOCE (2 PICADITAS PARA GOZAR)", category: "PROMOCIONES", price: 10.0, pricingMode: "fixed" },
@@ -577,6 +580,12 @@ const TAKEAWAY_PROMO_FEES = {
   "promo-mes-pernil": 1,
 };
 
+const TAKEAWAY_ITEM_FEES = {
+  "picaditas-familiar": 1,
+  "fuerte-bestia": 1.5,
+  "especial-bandeja-corporativa": 2,
+};
+
 export function calculateTakeawaySurcharge(items, serviceType) {
   if (!isPickupServiceType(serviceType)) return 0;
 
@@ -588,6 +597,10 @@ export function calculateTakeawaySurcharge(items, serviceType) {
     const menuItemId = `${item?.menuItemId ?? item?.id ?? ""}`.trim();
     if (Object.prototype.hasOwnProperty.call(TAKEAWAY_PROMO_FEES, menuItemId)) {
       total += TAKEAWAY_PROMO_FEES[menuItemId] * quantity;
+      continue;
+    }
+    if (Object.prototype.hasOwnProperty.call(TAKEAWAY_ITEM_FEES, menuItemId)) {
+      total += TAKEAWAY_ITEM_FEES[menuItemId] * quantity;
       continue;
     }
 
